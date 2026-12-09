@@ -1,5 +1,0 @@
-@prefix ext: <http://example.org/leenagoproject/ext#> .
-
-# 의도적 위반: 제작 시기 값 "577"을 삭제했다.
-ext:produce_Buyeo_Sarigi a ext:Produce ;
-    ext:produced_object ext:Buyeo_Sarigi .
