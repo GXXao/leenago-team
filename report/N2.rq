@@ -1,0 +1,7 @@
+# N2 국보 지정일
+PREFIX ext: <http://example.org/leenagoproject/ext#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?item ?name ?date WHERE {
+  ?item rdfs:label ?name .
+  ?event a ext:Designation ; ext:designation_product ?item ; ext:designation_date ?date .
+} ORDER BY ?name

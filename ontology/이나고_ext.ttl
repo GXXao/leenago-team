@@ -1,0 +1,509 @@
+@prefix : <http://example.org/leenagoproject/ext#> .
+@prefix ex: <http://example.org/sw11/ext#> .
+@prefix ext: <http://example.org/leenagoproject/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix arco: <http://w3id.org/arco/ontology/core//#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@base <http://example.org/leenagoproject/ext#> .
+
+<http://example.org/leenagoproject/ext> rdf:type owl:Ontology ;
+                                         dcterms:license "https://creativecommons.org/licenses/by/4.0/" ;
+                                         rdfs:comment "최종 과제까지 목표로 하고 있는 모듈로 실제 자료를 참고해서 만듬."@ko ;
+                                         rdfs:label "Semantic Web : Team leenago project module"@en ,
+                                                    "시멘틱 웹 : 이나고(leenago) 팀 프로젝트 모듈"@ko .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/license
+dcterms:license rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://example.org/leenagoproject/ext#custodian_of_product
+ext:custodian_of_product rdf:type owl:ObjectProperty ;
+                         owl:inverseOf ext:product_of_custodian ;
+                         rdfs:domain ext:Heritage_Object ;
+                         rdfs:range ext:Custodian ;
+                         rdfs:comment "대상을 관리하는 주체"@ko ;
+                         rdfs:label "Custodian of Product"@en ,
+                                    "대상 관리 주체"@ko .
+
+
+###  http://example.org/leenagoproject/ext#designation_product
+ext:designation_product rdf:type owl:ObjectProperty ;
+                        owl:inverseOf ext:has_designatio_date ;
+                        rdfs:domain ext:Designation ;
+                        rdfs:range ext:Heritage_Object ;
+                        rdfs:comment "지정 대상"@ko ;
+                        rdfs:label "Designation product"@en ,
+                                   "지정 대상"@ko .
+
+
+###  http://example.org/leenagoproject/ext#has_designatio_date
+ext:has_designatio_date rdf:type owl:ObjectProperty ;
+                        rdfs:domain ext:Heritage_Object ;
+                        rdfs:range ext:Designation ;
+                        rdfs:comment "지정된 날짜"@ko ;
+                        rdfs:label "has designation date"@en ,
+                                   "지정된 날짜"@ko .
+
+
+###  http://example.org/leenagoproject/ext#have_produced_year
+ext:have_produced_year rdf:type owl:ObjectProperty ;
+                       owl:inverseOf ext:produced_object ;
+                       rdfs:domain ext:Heritage_Object ;
+                       rdfs:range ext:Produce ;
+                       rdfs:comment "제작된 연도"@ko ;
+                       rdfs:label "have produced year"@en ,
+                                  "제작된 연도"@ko .
+
+
+###  http://example.org/leenagoproject/ext#location_of_product
+ext:location_of_product rdf:type owl:ObjectProperty ;
+                        owl:inverseOf ext:product_of_location ;
+                        rdfs:domain ext:Heritage_Object ;
+                        rdfs:range ext:location ;
+                        rdfs:comment "대상 위치"@ko ;
+                        rdfs:label "location of product" ,
+                                   "대상 위치"@ko .
+
+
+###  http://example.org/leenagoproject/ext#owned_product
+ext:owned_product rdf:type owl:ObjectProperty ;
+                  owl:inverseOf ext:owner_of_product ;
+                  rdfs:domain ext:Own ;
+                  rdfs:range ext:Heritage_Object ;
+                  rdfs:label "소유 대상"@ko .
+
+
+###  http://example.org/leenagoproject/ext#owner_of_product
+ext:owner_of_product rdf:type owl:ObjectProperty ;
+                     rdfs:domain ext:Heritage_Object ;
+                     rdfs:range ext:Own ;
+                     rdfs:label "Owner of product"@en ,
+                                "대상 소유 주체"@ko .
+
+
+###  http://example.org/leenagoproject/ext#produced_object
+ext:produced_object rdf:type owl:ObjectProperty ;
+                    rdfs:domain ext:Produce ;
+                    rdfs:range ext:Heritage_Object ;
+                    rdfs:comment "제작 대상"@ko ;
+                    rdfs:label "produced object"@en ,
+                               "제작 대상"@ko .
+
+
+###  http://example.org/leenagoproject/ext#product_of_custodian
+ext:product_of_custodian rdf:type owl:ObjectProperty ;
+                         rdfs:domain ext:Custodian ;
+                         rdfs:range ext:Heritage_Object ;
+                         rdfs:label "Product of Custodian"@en ,
+                                    "관리 대상"@ko .
+
+
+###  http://example.org/leenagoproject/ext#product_of_location
+ext:product_of_location rdf:type owl:ObjectProperty ;
+                        rdfs:domain ext:location ;
+                        rdfs:range ext:Heritage_Object ;
+                        rdfs:comment "위치 대상"@ko ;
+                        rdfs:label "product of location"@en ,
+                                   "위치 대상"@ko .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example.org/leenagoproject/ext#The_Custodian
+ext:The_Custodian rdf:type owl:DatatypeProperty ;
+                  rdfs:domain ext:Custodian ;
+                  rdfs:range xsd:string ;
+                  rdfs:comment "대상을 관리하는 주체(인물, 단체)" ;
+                  rdfs:label "The custodian of product"@en ,
+                             "관리 주체"@ko .
+
+
+###  http://example.org/leenagoproject/ext#The_owner
+ext:The_owner rdf:type owl:DatatypeProperty ;
+              rdfs:domain ext:Own ;
+              rdfs:range xsd:string ;
+              rdfs:comment "대상을 소유하고 있는 주체(인물, 단체)"@ko ;
+              rdfs:label "The owner of product"@en ,
+                         "소유 주체"@ko .
+
+
+###  http://example.org/leenagoproject/ext#designation_date
+ext:designation_date rdf:type owl:DatatypeProperty ;
+                     rdfs:domain ext:Designation ;
+                     rdfs:range xsd:string ;
+                     rdfs:comment "지정 날짜"@ko ;
+                     rdfs:label "designation date"@en ,
+                                "지정 날짜"@ko .
+
+
+###  http://example.org/leenagoproject/ext#location_place
+ext:location_place rdf:type owl:DatatypeProperty ;
+                   rdfs:domain ext:location ;
+                   rdfs:range xsd:string ;
+                   rdfs:comment "위치한 곳의 주소, 이름 등"@ko ;
+                   rdfs:label "place of location"@en ,
+                              "위치 장소"@ko .
+
+
+###  http://example.org/leenagoproject/ext#produce_year
+ext:produce_year rdf:type owl:DatatypeProperty ;
+                 rdfs:domain ext:Produce ;
+                 rdfs:range xsd:string ;
+                 rdfs:comment "제작 연도"@ko ;
+                 rdfs:label "produce year"@en ,
+                            "제작 연도"@ko .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example.org/leenagoproject/ext#Custodian
+ext:Custodian rdf:type owl:Class ;
+              rdfs:subClassOf arco:Situation ;
+              rdfs:comment "국보를 관리하는 사람, 단체를 따로 이벤트로 뺀 것. 국보를 관리하는 주체를 정보로 가진다."@ko ;
+              rdfs:label "Custodian"@en ,
+                         "관리"@ko .
+
+
+###  http://example.org/leenagoproject/ext#Designation
+ext:Designation rdf:type owl:Class ;
+                rdfs:subClassOf arco:Situation ;
+                rdfs:comment "국보로 지정된 것을 하위 이벤트로 뺀 것. 지정 날짜를 가진다."@ko ;
+                rdfs:label "Designation"@en ,
+                           "지정"@ko .
+
+
+###  http://example.org/leenagoproject/ext#Heritage_Object
+ext:Heritage_Object rdf:type owl:Class ;
+                    owl:disjointWith arco:Situation ;
+                    rdfs:comment "~R -I(kind). 지정이 바뀌거나 취소되어도 남는 것. 동일성 기준: 물리적 연속성."@ko ;
+                    rdfs:label "Heritage object"@en ,
+                               "문화유산 객체"@ko .
+
+
+###  http://example.org/leenagoproject/ext#Immovable_object
+ext:Immovable_object rdf:type owl:Class ;
+                     rdfs:subClassOf ext:Heritage_Object ;
+                     owl:disjointWith ext:Movable_object ;
+                     rdfs:comment "+R, 기준 상속(subkind)"@ko ;
+                     rdfs:label "Immovable object"@en ,
+                                "부동산 유물"@ko .
+
+
+###  http://example.org/leenagoproject/ext#Movable_object
+ext:Movable_object rdf:type owl:Class ;
+                   rdfs:subClassOf ext:Heritage_Object ;
+                   rdfs:comment "+R, 기준 상속(subkind)"@ko ;
+                   rdfs:label "Movable object"@en ,
+                              "동산 유물"@ko .
+
+
+###  http://example.org/leenagoproject/ext#Own
+ext:Own rdf:type owl:Class ;
+        rdfs:subClassOf arco:Situation ;
+        rdfs:comment "국보를 소유하는 것에 대해서 따로 이벤트로 뺀 것. 국보 소유 주체를 정보로 가진다."@ko ;
+        rdfs:label "Own"@en ,
+                   "소유"@ko .
+
+
+###  http://example.org/leenagoproject/ext#Produce
+ext:Produce rdf:type owl:Class ;
+            rdfs:subClassOf arco:Situation ;
+            rdfs:comment "~R -D 역할(국보가 제작된 것)을 하위 클래스 대신 이벤트로 뺀 것. 제작 연도를 가진다."@ko ;
+            rdfs:label "Produce"@en ,
+                       "제작"@ko .
+
+
+###  http://example.org/leenagoproject/ext#location
+ext:location rdf:type owl:Class ;
+             rdfs:subClassOf arco:Situation ;
+             rdfs:comment "대상의 위치에 대한 정보를 따로 이벤트로 뺀 것. 위치 장소에 대한 정보를 가진다."@ko ;
+             rdfs:label "location"@en ,
+                        "위치"@ko .
+
+
+###  http://w3id.org/arco/ontology/core//#Situation
+arco:Situation rdf:type owl:Class ;
+               rdfs:label "Situation"@en .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://example.org/leenagoproject/ext#Baekje_GiltBronze_Incense_Burner
+ext:Baekje_GiltBronze_Incense_Burner rdf:type owl:NamedIndividual ,
+                                              ext:Movable_object ;
+                                     ext:custodian_of_product ext:Baekje_GiltBronze_Incense_Burner ;
+                                     ext:has_designatio_date ext:designation_Baekje_GiltBronze_Incense_Burner ;
+                                     ext:have_produced_year ext:produce_Baekje_GiltBronze_Incense_Burner ;
+                                     ext:location_of_product ext:location_Baekje_GiltBronze_Incense_Burner ;
+                                     ext:owner_of_product ext:own_Baekje_GiltBronze_Incense_Burner ;
+                                     rdfs:label "백제 금동대향로"@ko ;
+                                     rdfs:seeAlso <http://www.wikidata.org/entity/Q482772> .
+
+
+###  http://example.org/leenagoproject/ext#Buyeo_Sarigi
+ext:Buyeo_Sarigi rdf:type owl:NamedIndividual ,
+                          ext:Movable_object ;
+                 ext:custodian_of_product ext:custodian_Buyeo_Sarigi ;
+                 ext:has_designatio_date ext:designation_Buyeo_Sarigi ;
+                 ext:have_produced_year ext:produce_Buyeo_Sarigi ;
+                 ext:location_of_product ext:location_Buyeo_Sarigi ;
+                 ext:owner_of_product ext:own_Buyeo_Sarigi ;
+                 rdfs:label "부여 왕흥사지 출토 사리기"@ko ;
+                 rdfs:seeAlso <http://www.wikidata.org/entity/Q19359884> .
+
+
+###  http://example.org/leenagoproject/ext#Gold_Crown_from_Cheonmachong_Tomb
+ext:Gold_Crown_from_Cheonmachong_Tomb rdf:type owl:NamedIndividual ,
+                                               ext:Movable_object ;
+                                      ext:custodian_of_product ext:custodian_Gold_Crown_from_Cheonmachong_Tomb ;
+                                      ext:has_designatio_date ext:designation_Gold_Crown_from_Cheonmachong_Tomb ;
+                                      ext:have_produced_year ext:produce_Gold_Crown_from_Cheonmachong_Tomb ;
+                                      ext:location_of_product ext:location_Gold_Crown_from_Cheonmachong_Tomb ;
+                                      ext:owner_of_product ext:own_Gold_Crown_from_Cheonmachong_Tomb ;
+                                      rdfs:label "천마총 금관"@ko ;
+                                      rdfs:seeAlso <http://www.wikidata.org/entity/Q12618860> .
+
+
+###  http://example.org/leenagoproject/ext#Gyeongbokgung_Palace_Gyeonghoeru_Pavilion
+ext:Gyeongbokgung_Palace_Gyeonghoeru_Pavilion rdf:type owl:NamedIndividual ,
+                                                       ext:Immovable_object ;
+                                              ext:custodian_of_product ext:custodian_Gyeongbokgung_Palace_Gyeonghoeru_Pavilion ;
+                                              ext:has_designatio_date ext:designation_Gyeongbokgung_Palace_Gyeonghoeru_Pavilion ;
+                                              ext:have_produced_year ext:produce_Gyeongbokgung_Palace_Gyeonghoeru_Pavilion ;
+                                              ext:location_of_product ext:location_Gyeongbokgung_Palace_Gyeonghoeru_Pavilion ;
+                                              ext:owner_of_product ext:own_Gyeongbokgung_Palace_Gyeonghoeru_Pavilion ;
+                                              rdfs:label "경복궁 경회루"@ko ;
+                                              rdfs:seeAlso <http://www.wikidata.org/entity/Q12583939> .
+
+
+###  http://example.org/leenagoproject/ext#Seokguram
+ext:Seokguram rdf:type owl:NamedIndividual ,
+                       ext:Immovable_object ;
+              ext:custodian_of_product ext:custodian_Seokguram ;
+              ext:has_designatio_date ext:designation_Seokguram ;
+              ext:have_produced_year ext:produce_Seokguram ;
+              ext:location_of_product ext:location_Seokguram ;
+              ext:owner_of_product ext:own_Seokguram ;
+              rdfs:label "경주 석굴암 석굴"@ko ;
+              rdfs:seeAlso <http://www.wikidata.org/entity/Q489820> .
+
+
+###  http://example.org/leenagoproject/ext#custodian_Baekje_GiltBronze_Incense_Burner
+ext:custodian_Baekje_GiltBronze_Incense_Burner rdf:type owl:NamedIndividual ,
+                                                        ext:Custodian ;
+                                               ext:product_of_custodian ext:Baekje_GiltBronze_Incense_Burner ;
+                                               ext:The_Custodian "국립부여박물관" ;
+                                               rdfs:label "백제 금동대향로 관리"@ko .
+
+
+###  http://example.org/leenagoproject/ext#custodian_Buyeo_Sarigi
+ext:custodian_Buyeo_Sarigi rdf:type owl:NamedIndividual ,
+                                    ext:Custodian ;
+                           ext:product_of_custodian ext:Buyeo_Sarigi ;
+                           ext:The_Custodian "국립부여문화재연구소" ;
+                           rdfs:label "부여 왕흥사지 출토 사리기 관리"@ko .
+
+
+###  http://example.org/leenagoproject/ext#custodian_Gold_Crown_from_Cheonmachong_Tomb
+ext:custodian_Gold_Crown_from_Cheonmachong_Tomb rdf:type owl:NamedIndividual ,
+                                                         ext:Custodian ;
+                                                ext:product_of_custodian ext:Gold_Crown_from_Cheonmachong_Tomb ;
+                                                ext:The_Custodian "국립경주박물관" ;
+                                                rdfs:label "천마총 금관 관리"@ko .
+
+
+###  http://example.org/leenagoproject/ext#custodian_Gyeongbokgung_Palace_Gyeonghoeru_Pavilion
+ext:custodian_Gyeongbokgung_Palace_Gyeonghoeru_Pavilion rdf:type owl:NamedIndividual ,
+                                                                 ext:Custodian ;
+                                                        ext:product_of_custodian ext:Gyeongbokgung_Palace_Gyeonghoeru_Pavilion ;
+                                                        ext:The_Custodian "국가유산청 경복궁관리소" ;
+                                                        rdfs:label "경복궁 경회루 관리"@ko .
+
+
+###  http://example.org/leenagoproject/ext#custodian_Seokguram
+ext:custodian_Seokguram rdf:type owl:NamedIndividual ,
+                                 ext:Custodian ;
+                        ext:product_of_custodian ext:Seokguram ;
+                        ext:The_Custodian "불국사" ;
+                        rdfs:label "경주 석굴암 석굴 관리"@ko .
+
+
+###  http://example.org/leenagoproject/ext#designation_Baekje_GiltBronze_Incense_Burner
+ext:designation_Baekje_GiltBronze_Incense_Burner rdf:type owl:NamedIndividual ,
+                                                          ext:Designation ;
+                                                 ext:designation_product ext:Baekje_GiltBronze_Incense_Burner ;
+                                                 ext:designation_date "1996.05.30" ;
+                                                 rdfs:label "백제 금동대향로 지정"@ko .
+
+
+###  http://example.org/leenagoproject/ext#designation_Buyeo_Sarigi
+ext:designation_Buyeo_Sarigi rdf:type owl:NamedIndividual ,
+                                      ext:Designation ;
+                             ext:designation_product ext:Buyeo_Sarigi ;
+                             ext:designation_date "2019.06.26" ;
+                             rdfs:label "부여 왕흥사지 출토 사리기 지정"@ko .
+
+
+###  http://example.org/leenagoproject/ext#designation_Gold_Crown_from_Cheonmachong_Tomb
+ext:designation_Gold_Crown_from_Cheonmachong_Tomb rdf:type owl:NamedIndividual ,
+                                                           ext:Designation ;
+                                                  ext:designation_product ext:Gold_Crown_from_Cheonmachong_Tomb ;
+                                                  ext:designation_date "1978.12.07" ;
+                                                  rdfs:label "천마총 금관 지정"@ko .
+
+
+###  http://example.org/leenagoproject/ext#designation_Gyeongbokgung_Palace_Gyeonghoeru_Pavilion
+ext:designation_Gyeongbokgung_Palace_Gyeonghoeru_Pavilion rdf:type owl:NamedIndividual ,
+                                                                   ext:Designation ;
+                                                          ext:designation_product ext:Gyeongbokgung_Palace_Gyeonghoeru_Pavilion ;
+                                                          ext:designation_date "1985.01.08" ;
+                                                          rdfs:label "경복궁 경회루 지정"@ko .
+
+
+###  http://example.org/leenagoproject/ext#designation_Seokguram
+ext:designation_Seokguram rdf:type owl:NamedIndividual ,
+                                   ext:Designation ;
+                          ext:designation_product ext:Seokguram ;
+                          ext:designation_date "1962.12.20" ;
+                          rdfs:label "경주 석굴암 석굴 지정"@ko .
+
+
+###  http://example.org/leenagoproject/ext#location_Baekje_GiltBronze_Incense_Burner
+ext:location_Baekje_GiltBronze_Incense_Burner rdf:type owl:NamedIndividual ,
+                                                       ext:location ;
+                                              ext:product_of_location ext:Baekje_GiltBronze_Incense_Burner ;
+                                              ext:location_place "충남 부여군 부여읍 금성로 5, 국립부여박물관" ;
+                                              rdfs:label "백제 금동대향로 위치"@ko .
+
+
+###  http://example.org/leenagoproject/ext#location_Buyeo_Sarigi
+ext:location_Buyeo_Sarigi rdf:type owl:NamedIndividual ,
+                                   ext:location ;
+                          ext:product_of_location ext:Buyeo_Sarigi ;
+                          ext:location_place "충청남도 부여군 금성로 5, 국립부여박물관" ;
+                          rdfs:label "부여 왕흥사지 출토 사리기 위치"@ko .
+
+
+###  http://example.org/leenagoproject/ext#location_Gold_Crown_from_Cheonmachong_Tomb
+ext:location_Gold_Crown_from_Cheonmachong_Tomb rdf:type owl:NamedIndividual ,
+                                                        ext:location ;
+                                               ext:product_of_location ext:Gold_Crown_from_Cheonmachong_Tomb ;
+                                               ext:location_place "경북 경주시 일정로 186, 국립경주박물관" ;
+                                               rdfs:label "천마총 금관 위치"@ko .
+
+
+###  http://example.org/leenagoproject/ext#location_Gyeongbokgung_Palace_Gyeonghoeru_Pavilion
+ext:location_Gyeongbokgung_Palace_Gyeonghoeru_Pavilion rdf:type owl:NamedIndividual ,
+                                                                ext:location ;
+                                                       ext:product_of_location ext:Gyeongbokgung_Palace_Gyeonghoeru_Pavilion ;
+                                                       ext:location_place "서울특별시 종로구 사직로 161" ;
+                                                       rdfs:label "경복궁 경회루 위치"@ko .
+
+
+###  http://example.org/leenagoproject/ext#location_Seokguram
+ext:location_Seokguram rdf:type owl:NamedIndividual ,
+                                ext:location ;
+                       ext:product_of_location ext:Seokguram ;
+                       ext:location_place "경상북도 경주시 석굴로 238" ;
+                       rdfs:label "경주 석굴암 석굴 위치"@ko .
+
+
+###  http://example.org/leenagoproject/ext#own_Baekje_GiltBronze_Incense_Burner
+ext:own_Baekje_GiltBronze_Incense_Burner rdf:type owl:NamedIndividual ,
+                                                  ext:Own ;
+                                         ext:owned_product ext:Baekje_GiltBronze_Incense_Burner ;
+                                         ext:The_owner "국유" ;
+                                         rdfs:label "백제 금동대향로 소유"@ko .
+
+
+###  http://example.org/leenagoproject/ext#own_Buyeo_Sarigi
+ext:own_Buyeo_Sarigi rdf:type owl:NamedIndividual ,
+                              ext:Own ;
+                     ext:owned_product ext:Buyeo_Sarigi ;
+                     ext:The_owner "국유" ;
+                     rdfs:label "부여 왕흥사지 출토 사리기 소유"@ko .
+
+
+###  http://example.org/leenagoproject/ext#own_Gold_Crown_from_Cheonmachong_Tomb
+ext:own_Gold_Crown_from_Cheonmachong_Tomb rdf:type owl:NamedIndividual ,
+                                                   ext:Own ;
+                                          ext:owned_product ext:Gold_Crown_from_Cheonmachong_Tomb ;
+                                          ext:The_owner "국유" ;
+                                          rdfs:label "천마총 금관 소유"@ko .
+
+
+###  http://example.org/leenagoproject/ext#own_Gyeongbokgung_Palace_Gyeonghoeru_Pavilion
+ext:own_Gyeongbokgung_Palace_Gyeonghoeru_Pavilion rdf:type owl:NamedIndividual ,
+                                                           ext:Own ;
+                                                  ext:owned_product ext:Gyeongbokgung_Palace_Gyeonghoeru_Pavilion ;
+                                                  ext:The_owner "국유" ;
+                                                  rdfs:label "경복궁 경회루 소유"@ko .
+
+
+###  http://example.org/leenagoproject/ext#own_Seokguram
+ext:own_Seokguram rdf:type owl:NamedIndividual ,
+                           ext:Own ;
+                  ext:owned_product ext:Seokguram ;
+                  ext:The_owner "석굴암" ;
+                  rdfs:label "경주 석굴암 석굴 소유"@ko .
+
+
+###  http://example.org/leenagoproject/ext#produce_Baekje_GiltBronze_Incense_Burner
+ext:produce_Baekje_GiltBronze_Incense_Burner rdf:type owl:NamedIndividual ,
+                                                      ext:Produce ;
+                                             ext:produced_object ext:Baekje_GiltBronze_Incense_Burner ;
+                                             ext:produce_year "백제시대" ;
+                                             rdfs:label "백제 금동대향로 제작"@ko .
+
+
+###  http://example.org/leenagoproject/ext#produce_Buyeo_Sarigi
+ext:produce_Buyeo_Sarigi rdf:type owl:NamedIndividual ,
+                                  ext:Produce ;
+                         ext:produced_object ext:Buyeo_Sarigi ;
+                         ext:produce_year "577" ;
+                         rdfs:label "부여 왕흥사지 출토 사리기 제작"@ko .
+
+
+###  http://example.org/leenagoproject/ext#produce_Gold_Crown_from_Cheonmachong_Tomb
+ext:produce_Gold_Crown_from_Cheonmachong_Tomb rdf:type owl:NamedIndividual ,
+                                                       ext:Produce ;
+                                              ext:produced_object ext:Gold_Crown_from_Cheonmachong_Tomb ;
+                                              ext:produce_year "신라시대" ;
+                                              rdfs:label "천마총 금관 제작"@ko .
+
+
+###  http://example.org/leenagoproject/ext#produce_Gyeongbokgung_Palace_Gyeonghoeru_Pavilion
+ext:produce_Gyeongbokgung_Palace_Gyeonghoeru_Pavilion rdf:type owl:NamedIndividual ,
+                                                               ext:Produce ;
+                                                      ext:produced_object ext:Gyeongbokgung_Palace_Gyeonghoeru_Pavilion ;
+                                                      ext:produce_year "1867" ;
+                                                      rdfs:label "경복궁 경회루 제작"@ko .
+
+
+###  http://example.org/leenagoproject/ext#produce_Seokguram
+ext:produce_Seokguram rdf:type owl:NamedIndividual ,
+                               ext:Produce ;
+                      ext:produced_object ext:Seokguram ;
+                      ext:produce_year "통일신라시대" ;
+                      rdfs:label "경주 석굴암 석굴 제작"@ko .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
