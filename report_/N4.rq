@@ -1,8 +1,0 @@
-# N4 소유 및 관리 주체
-PREFIX ext: <http://example.org/leenagoproject/ext#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-SELECT DISTINCT ?item ?name ?owner ?custodian WHERE {
-  ?item rdfs:label ?name .
-  ?item ext:owner_of_product/ext:The_owner ?owner .
-  OPTIONAL { ?item ext:custodian_of_product/ext:The_Custodian ?custodian . }
-} ORDER BY ?name

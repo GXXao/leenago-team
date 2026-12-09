@@ -1,7 +1,0 @@
-# N5 현재 사용하는 공식 식별 코드
-PREFIX ext: <http://example.org/leenagoproject/ext#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-SELECT DISTINCT ?item ?name ?id WHERE {
-  ?item rdfs:label ?name .
-  ?item <https://w3id.org/arco/ontology/arco/uniqueIdentifier> ?id .
-} ORDER BY ?name

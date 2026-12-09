@@ -1,7 +1,0 @@
-# N3 소재지
-PREFIX ext: <http://example.org/leenagoproject/ext#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-SELECT DISTINCT ?item ?name ?location WHERE {
-  ?item rdfs:label ?name .
-  ?item ext:location_of_product/ext:location_place ?location .
-} ORDER BY ?name
