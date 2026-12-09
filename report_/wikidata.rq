@@ -1,0 +1,7 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+SELECT ?item ?lang ?local ?wiki WHERE {
+ { SERVICE <https://query.wikidata.org/sparql> { SELECT ?item ?lang ?wiki WHERE { VALUES ?item { <http://www.wikidata.org/entity/Q12583939> <http://www.wikidata.org/entity/Q12618860> <http://www.wikidata.org/entity/Q19359884> <http://www.wikidata.org/entity/Q482772> <http://www.wikidata.org/entity/Q489820> } ?item <http://www.w3.org/2000/01/rdf-schema#label> ?wiki . BIND(LANG(?wiki) AS ?lang) FILTER(?lang IN ("ko","en")) } } }
+ ?heritage rdfs:seeAlso ?item .
+ OPTIONAL { ?heritage rdfs:label ?local . FILTER(LANG(?local) = ?lang) }
+} ORDER BY ?item ?lang

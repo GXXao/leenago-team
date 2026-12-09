@@ -1,0 +1,25 @@
+@prefix ex: <http://example.org/leenagoproject/ext#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ex:ProductionShape a sh:NodeShape ;     # ← shapeID
+    sh:targetClass ex:Produce ;         # ← targetClass (확장 열)
+    sh:property [
+        sh:path ex:produced_object ;    # ← propertyID
+        sh:name "제작 대상" ;               # ← propertyLabel
+        sh:minCount 1 ;                 # ← mandatory = TRUE
+        sh:maxCount 1 ;                 # ← repeatable = FALSE
+        sh:nodeKind sh:IRI ;            # ← valueNodeType = IRI
+    ] ;
+    sh:property [
+        sh:path ex:produce_year ;       # ← propertyID
+        sh:name "제작 시기" ;               # ← propertyLabel
+        sh:minCount 1 ;                 # ← mandatory = TRUE
+        sh:maxCount 1 ;                 # ← repeatable = FALSE
+        sh:nodeKind sh:Literal ;        # ← valueNodeType = literal
+        sh:datatype xsd:string ;        # ← valueDataType
+    ] ;
+    .

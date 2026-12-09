@@ -1,0 +1,7 @@
+# N1 제작 시기
+PREFIX ext: <http://example.org/leenagoproject/ext#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?item ?name ?period WHERE {
+  ?item rdfs:label ?name .
+  ?item ext:have_produced_year/ext:produce_year ?period .
+} ORDER BY ?name
